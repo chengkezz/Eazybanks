@@ -1,6 +1,6 @@
 package org.evanke.security.config;
 
-import org.evanke.security.exceprionhandling.CustomBasicAuthenticationEntryPoint;
+import org.evanke.security.exceptionhandling.CustomBasicAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;

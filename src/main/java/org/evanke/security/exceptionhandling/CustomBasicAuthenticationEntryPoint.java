@@ -1,4 +1,4 @@
-package org.evanke.security.exceprionhandling;
+package org.evanke.security.exceptionhandling;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
