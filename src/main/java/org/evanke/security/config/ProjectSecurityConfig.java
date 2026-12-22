@@ -18,7 +18,7 @@ public class ProjectSecurityConfig {
 
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) {
-        http.csrf(csrfConfig -> csrfConfig.disable())
+        http.csrf(csrfConfig -> csrfConfig.disable()) // 不要求https
                 .authorizeHttpRequests((requests) ->
                 requests.requestMatchers("/myAccount", "/myBalance", "/myCards", "/myLoans").authenticated()
                         .requestMatchers("/notices", "/contact", "/error", "/register").permitAll());
