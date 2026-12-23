@@ -20,7 +20,7 @@ public class ProjectSecurityConfig {
 
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) {
-        http.sessionManagement((smc -> smc.invalidSessionUrl("/invalidSession")))
+        http.sessionManagement((smc -> smc.invalidSessionUrl("/invalidSession").maximumSessions(3).maxSessionsPreventsLogin(true)))
                 .csrf(csrfConfig -> csrfConfig.disable()) // 不要求https
                 .authorizeHttpRequests((requests) ->
                 requests.requestMatchers("/myAccount", "/myBalance", "/myCards", "/myLoans").authenticated()
