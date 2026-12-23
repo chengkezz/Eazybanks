@@ -20,10 +20,11 @@ public class ProjectSecurityConfig {
 
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) {
-        http.csrf(csrfConfig -> csrfConfig.disable()) // 不要求https
+        http.sessionManagement((smc -> smc.invalidSessionUrl("/invalidSession")))
+                .csrf(csrfConfig -> csrfConfig.disable()) // 不要求https
                 .authorizeHttpRequests((requests) ->
                 requests.requestMatchers("/myAccount", "/myBalance", "/myCards", "/myLoans").authenticated()
-                        .requestMatchers("/notices", "/contact", "/error", "/register").permitAll());
+                        .requestMatchers("/notices", "/contact", "/error", "/register", "/invalidSession").permitAll());
         http.formLogin(withDefaults());
         http.httpBasic(hbc -> hbc.authenticationEntryPoint(new CustomBasicAuthenticationEntryPoint()));
         http.exceptionHandling(ehc -> ehc.accessDeniedHandler(new CustomAccessDeniedHandler()));
