@@ -34,6 +34,7 @@ public class ProjectSecurityConfig {
                 .formLogin(flc -> flc.loginPage("/login").usernameParameter("userid").passwordParameter("secretPwd")
                         .defaultSuccessUrl("/dashboard").failureUrl("/login?error=true")
                         .successHandler(authenticationSuccessHandler).failureHandler(authenticationFailureHandler))
+                .logout(loc -> loc.logoutSuccessUrl("/login?logout=true"))
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();
