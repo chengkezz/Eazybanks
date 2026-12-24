@@ -25,7 +25,7 @@ public class ProjectSecurityConfig {
                         .requestMatchers("/", "/home", "/holidays/**", "/contact", "/saveMsg",
                                 "/courses", "/about", "/assets/**", "/login/**").permitAll())
                 .formLogin(flc -> flc.loginPage("/login").usernameParameter("userid").passwordParameter("secretPwd")
-                        .defaultSuccessUrl("/dashboard"))
+                        .defaultSuccessUrl("/dashboard").failureUrl("/login?error=true"))
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();
